@@ -17,7 +17,19 @@ public class Fonts.Application : Gtk.Application {
         Granite.init ();
         // Granite before 9.0.0-oculus.2 draws a toast's button text in the button's own color: Undo must be readable
         var style = new Gtk.CssProvider ();
-        style.load_from_string ("toast .osd button.text-button { color: var(--fg-color); }");
+        // Granite 9 marks the selected row only in a Gtk.StackSidebar, so this sidebar says which place it shows
+        style.load_from_string ("""
+            toast .osd button.text-button { color: var(--fg-color); }
+            .sidebar .navigation-sidebar { margin: var(--button-spacing); }
+            .sidebar .navigation-sidebar > row:selected > box {
+                background-color: var(--selected-bg-color);
+                color: var(--selected-fg-color);
+            }
+            .sidebar .navigation-sidebar > row:selected:backdrop > box {
+                background-color: color-mix(in srgb, var(--fg-color) 10%, transparent);
+                color: inherit;
+            }
+        """);
         Gtk.StyleContext.add_provider_for_display (Gdk.Display.get_default (), style,
                                                    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         Gtk.Window.set_default_icon_name (ID);
