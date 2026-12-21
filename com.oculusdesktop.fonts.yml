@@ -1,0 +1,38 @@
+app-id: com.oculusdesktop.fonts
+runtime: com.oculusdesktop.Platform
+runtime-version: '27.0'
+sdk: com.oculusdesktop.Sdk
+command: com.oculusdesktop.fonts
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Downloading fonts from the catalog
+  - --share=network
+  # The person's own fonts. The computer's are shown read-only under /run/host by Flatpak itself
+  - --filesystem=xdg-data/fonts:create
+  - --filesystem=~/.fonts
+  # Installing for everyone (oculus-fontsd, which asks for an administrator's password)
+  - --system-talk-name=com.oculusdesktop.Fonts1
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib64/pkgconfig
+  - /share/gir-1.0
+  - /share/vala
+  - '*.a'
+
+modules:
+  - name: fonts
+    buildsystem: meson
+    run-tests: false
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - .flatpak-builder
+          - build
+          - build-flatpak

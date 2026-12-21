@@ -1,0 +1,2 @@
+option('app', type: 'boolean', value: true, description: 'Build the window, not only the core and its tests')
+option('daemon', type: 'boolean', value: false, description: 'Build oculus-fontsd, the system service for fonts everyone has')

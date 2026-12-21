@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Fonts
+GenericName=Font Manager
+Comment=Preview, install and remove fonts
+Keywords=font;typeface;typography;ttf;otf;google fonts;nerd;
+Exec=com.oculusdesktop.fonts %F
+Icon=com.oculusdesktop.fonts
+Terminal=false
+Type=Application
+Categories=GTK;Utility;
+MimeType=font/ttf;font/otf;font/sfnt;font/collection;application/x-font-ttf;application/x-font-otf;
+StartupNotify=true

@@ -1,0 +1,9 @@
+data/com.oculusdesktop.fonts.desktop
+data/com.oculusdesktop.fonts.metainfo.xml
+src/Application.vala
+src/DetailPage.vala
+src/FontList.vala
+src/FontService.vala
+src/Library.vala
+src/main.vala
+src/MainWindow.vala
