@@ -15,6 +15,11 @@ public class Fonts.Application : Gtk.Application {
     protected override void startup () {
         base.startup ();
         Granite.init ();
+        // The stylesheet leaves a toast's button white with white text on it: Undo must be readable
+        var style = new Gtk.CssProvider ();
+        style.load_from_string ("toast .osd button.text-button label { color: #333; text-shadow: none; }");
+        Gtk.StyleContext.add_provider_for_display (Gdk.Display.get_default (), style,
+                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         Gtk.Window.set_default_icon_name (ID);
         library = new Library ();
 

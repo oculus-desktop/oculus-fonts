@@ -27,7 +27,7 @@ MAX_DOWNLOAD = 200 * 1024 * 1024
 SOURCES = [
     ("google", "Google Fonts"),
     ("nerd", "Nerd Fonts"),
-    ("league", "The League of Moveable Type"),
+    ("league", "The League"),
     ("velvetyne", "Velvetyne"),
     ("collletttivo", "Collletttivo"),
 ]

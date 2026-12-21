@@ -307,6 +307,19 @@ public class Fonts.DetailPage : Gtk.Box {
             return;
         }
         write (map, description, face);
+        if (family == null) {
+            only_held (files[0]);
+        }
+    }
+
+    /* For a file that isn't installed: only what it holds, since the rest would be drawn by some other font */
+    private void only_held (string path) {
+        int count;
+        var pattern = Fc.query_file (path, 0, null, out count);
+        unowned Fc.CharSet? held = null;
+        if (pattern != null && pattern.get_charset ("charset", 0, out held) == Fc.Result.Match) {
+            characters.label = shown_characters ((c) => held.has_char ((uint32) c));
+        }
     }
 
     private async void load_offer (CatalogFamily offer, Cancellable cancel) {
@@ -320,13 +333,7 @@ public class Fonts.DetailPage : Gtk.Box {
             var description = new Pango.FontDescription ();
             description.set_family (name);
             write (map, description, null);
-            // Only what this file holds: the rest would be drawn by some other font
-            int count;
-            var pattern = Fc.query_file (path, 0, null, out count);
-            unowned Fc.CharSet? held = null;
-            if (pattern != null && pattern.get_charset ("charset", 0, out held) == Fc.Result.Match) {
-                characters.label = shown_characters ((c) => held.has_char ((uint32) c));
-            }
+            only_held (path);
         } catch (Error e) {
             if (!cancel.is_cancelled ()) {
                 specimen.append (new Gtk.Label (_("Preview not available")) { xalign = 0 });

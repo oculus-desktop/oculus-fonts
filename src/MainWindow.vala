@@ -33,6 +33,8 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
     private Granite.Placeholder placeholder;
     private Gtk.Button placeholder_install;
     private Granite.Toast toast;
+    private bool filling = false;
+    private string shown_place = "all";
     private Removal? last_removal;
 
     public MainWindow (Gtk.Application application, Library library) {
@@ -61,9 +63,20 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
             }
         });
         sidebar.row_selected.connect (() => {
+            // Rebuilding the sidebar (a newer catalog arrived) must not turn the page
+            var place = sidebar.get_selected_row () as Place;
+            // GTK also reports the row already shown, as the window first appears
+            if (filling || place == null || place.id == shown_place) {
+                return;
+            }
             stack.visible_child_name = "list";
             search.text = "";
             category.selected = 0;
+            show_place ();
+        });
+        // Clicking the place you are in goes back to its list
+        sidebar.row_activated.connect (() => {
+            stack.visible_child_name = "list";
             show_place ();
         });
 
@@ -215,6 +228,7 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
     }
 
     private void fill_sidebar () {
+        filling = true;
         var selected = sidebar.get_selected_row () as Place;
         var keep = selected == null ? "all" : selected.id;
         Gtk.Widget? row;
@@ -240,6 +254,8 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
                 sidebar.select_row (place);
             }
         }
+        filling = false;
+        show_place ();
     }
 
     private void show_place () {
@@ -247,6 +263,7 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
         if (place == null) {
             return;
         }
+        shown_place = place.id;
         category.visible = place.id == "google";
         back_button.label = place.label_text;
 
