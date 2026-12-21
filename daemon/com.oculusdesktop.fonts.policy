@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>Oculus Desktop</vendor>
+  <vendor_url>https://oculusdesktop.com</vendor_url>
+
+  <action id="com.oculusdesktop.fonts.install">
+    <description>Install fonts for everyone</description>
+    <message>Authentication is required to install fonts for everyone on this computer</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <!-- The service runs unprivileged; only an action's owner may ask polkit about other users -->
+    <annotate key="org.freedesktop.policykit.owner">unix-user:oculus-fonts</annotate>
+  </action>
+
+  <action id="com.oculusdesktop.fonts.remove">
+    <description>Uninstall fonts for everyone</description>
+    <message>Authentication is required to uninstall a font for everyone on this computer</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.owner">unix-user:oculus-fonts</annotate>
+  </action>
+</policyconfig>

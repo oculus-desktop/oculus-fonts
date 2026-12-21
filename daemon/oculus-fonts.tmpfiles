@@ -1,0 +1,3 @@
+# /usr/local/share/fonts is a link here (the OS image makes it): /usr is read-only
+d /var/usrlocal/share/fonts              0755 root         root
+d /var/usrlocal/share/fonts/oculus-fonts 0755 oculus-fonts oculus-fonts

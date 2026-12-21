@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=com.oculusdesktop.Fonts1
+Exec=/bin/false
+User=oculus-fonts
+SystemdService=oculus-fontsd.service

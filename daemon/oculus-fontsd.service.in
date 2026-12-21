@@ -1,0 +1,32 @@
+[Unit]
+Description=Fonts for everyone
+# Started by D-Bus when needed and exits by itself: nothing enables it
+
+[Service]
+Type=dbus
+BusName=com.oculusdesktop.Fonts1
+ExecStart=@libexecdir@/oculus-fontsd
+User=oculus-fonts
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/usrlocal/share/fonts/oculus-fonts
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0022

@@ -27,19 +27,28 @@ public class Fonts.FontService : Object {
         }
     }
 
+    /* The service is handed one open file holding all of them end to end, with each one's name and size */
     public async void install (string[] files) throws Error {
-        var descriptors = new UnixFDList ();
-        var builder = new VariantBuilder (new VariantType ("a(hs)"));
-        foreach (unowned var path in files) {
-            var fd = Posix.open (path, Posix.O_RDONLY);
-            if (fd < 0) {
-                throw new IOError.FAILED (_("Could not open %s"), Path.get_basename (path));
+        string bundle;
+        var descriptor = FileUtils.open_tmp ("fonts-XXXXXX", out bundle);
+        try {
+            var out = new UnixOutputStream (descriptor, false);
+            string[] names = {};
+            var sizes = new VariantBuilder (new VariantType ("at"));
+            foreach (unowned var path in files) {
+                var source = yield File.new_for_path (path).read_async ();
+                var written = yield out.splice_async (source, OutputStreamSpliceFlags.CLOSE_SOURCE);
+                names += Path.get_basename (path);
+                sizes.add ("t", (uint64) written);
             }
-            var handle = descriptors.append (fd);
-            Posix.close (fd);
-            builder.add ("(hs)", handle, Path.get_basename (path));
+            var descriptors = new UnixFDList ();
+            var handle = descriptors.append (descriptor);
+            yield call ("Install", new Variant.tuple ({ new Variant.handle (handle), new Variant.strv (names),
+                                                        sizes.end () }), descriptors);
+        } finally {
+            Posix.close (descriptor);
+            FileUtils.unlink (bundle);
         }
-        yield call ("Install", new Variant ("(a(hs))", builder), descriptors);
     }
 
     public async void remove (string id) throws Error {
