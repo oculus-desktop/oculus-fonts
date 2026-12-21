@@ -15,9 +15,9 @@ public class Fonts.Application : Gtk.Application {
     protected override void startup () {
         base.startup ();
         Granite.init ();
-        // The stylesheet leaves a toast's button white with white text on it: Undo must be readable
+        // Granite before 9.0.0-oculus.2 draws a toast's button text in the button's own color: Undo must be readable
         var style = new Gtk.CssProvider ();
-        style.load_from_string ("toast .osd button.text-button label { color: #333; text-shadow: none; }");
+        style.load_from_string ("toast .osd button.text-button { color: var(--fg-color); }");
         Gtk.StyleContext.add_provider_for_display (Gdk.Display.get_default (), style,
                                                    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         Gtk.Window.set_default_icon_name (ID);
