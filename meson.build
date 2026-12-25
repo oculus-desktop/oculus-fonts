@@ -48,5 +48,34 @@ if get_option('app')
     subdir('src')
     subdir('po')
 
+    # The window itself, built from the app's sources; exits 77 without a display. Declared here rather than in tests/:
+        # valac only takes sources from below the folder that builds them
+    ui_test = executable(
+        'ui-test',
+        'tests/UiTest.vala',
+        files(
+            'src/Application.vala',
+            'src/DetailPage.vala',
+            'src/FontList.vala',
+            'src/FontService.vala',
+            'src/Library.vala',
+            'src/MainWindow.vala'
+        ),
+        dependencies: [
+            core_dep,
+            dependency('gtk4', version: '>= 4.14'),
+            dependency('granite-9'),
+            dependency('cairo'),
+            valac.find_library('pangofc', dirs: meson.project_source_root() / 'vapi'),
+            cc.find_library('pangoft2-1.0')
+        ],
+        vala_args: ['--pkg', 'pangocairo', '--pkg', 'cairo', '--pkg', 'config',
+                    '--vapidir', meson.project_source_root() / 'vapi'],
+        # No shipped catalog and no translations: the test writes its own
+        c_args: ['-DPKGDATADIR="/nonexistent"', '-DLOCALEDIR="/nonexistent"'],
+        build_by_default: false
+    )
+    test('ui', ui_test, timeout: 300)
+
     gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true)
 endif

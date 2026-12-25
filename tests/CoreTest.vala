@@ -48,6 +48,9 @@ private void test_install_and_remove () {
         var removal = store.remove (installed);
         inventory.load ();
         assert_cmpint (inventory.list ().length, CompareOperator.EQ, 0);
+        // fontconfig knows a changed folder by its time, which moves in clock ticks: without a wait it can read the
+        // folder as it was a moment ago
+        Thread.usleep (1100000);
         store.undo (removal);
         inventory.load ();
         assert_cmpint (inventory.list ().length, CompareOperator.EQ, 1);

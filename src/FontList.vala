@@ -69,8 +69,12 @@ public class Fonts.FontList : Gtk.Box {
         }
     }
 
+    /* Every row on screen is bound again. Reporting the items as changed would not do it: GTK keeps the row it has
+     * for an item that comes back. */
     public void redraw () {
-        store.items_changed (0, store.n_items, store.n_items);
+        var factory = view.factory;
+        view.factory = null;
+        view.factory = factory;
     }
 }
 
