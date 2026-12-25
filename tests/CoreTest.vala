@@ -22,17 +22,28 @@ private string sample_font () {
     assert_not_reached ();
 }
 
-private string temporary () {
+/* Each case's own folder, removed afterwards */
+private string scratch;
+
+private void set_up (void* fixture) {
     try {
-        return DirUtils.make_tmp ("fonts-test-XXXXXX");
+        scratch = DirUtils.make_tmp ("fonts-test-XXXXXX");
     } catch (FileError e) {
         error ("%s", e.message);
     }
 }
 
-private void test_install_and_remove () {
+private void tear_down (void* fixture) {
     try {
-        var root = temporary ();
+        new Subprocess (SubprocessFlags.NONE, "rm", "-rf", scratch).wait_check ();
+    } catch (Error e) {
+        error ("%s", e.message);
+    }
+}
+
+private void test_install_and_remove (void* fixture) {
+    try {
+        var root = scratch;
         var folder = Path.build_filename (root, "fonts");
         var store = new UserStore (folder, Path.build_filename (root, "trash"));
         var installed = store.install ({ sample_font () });
@@ -55,14 +66,13 @@ private void test_install_and_remove () {
         inventory.load ();
         assert_cmpint (inventory.list ().length, CompareOperator.EQ, 1);
         store.empty_trash ();
-        delete_tree (File.new_for_path (root));
     } catch (Error e) {
         error ("%s", e.message);
     }
 }
 
-private void test_refusals () {
-    var root = temporary ();
+private void test_refusals (void* fixture) {
+    var root = scratch;
     var store = new UserStore (Path.build_filename (root, "fonts"), Path.build_filename (root, "trash"));
     var bad = Path.build_filename (root, "bad.ttf");
     try {
@@ -88,10 +98,9 @@ private void test_refusals () {
     }
     assert_true (FileUtils.test (bad, FileTest.EXISTS));
     assert_cmpstr (FontFile.safe_name ("../../etc/passwd", "x"), CompareOperator.EQ, "_.._etc_passwd");
-    delete_tree (File.new_for_path (root));
 }
 
-private void test_catalog () {
+private void test_catalog (void* fixture) {
     try {
         var catalog = Catalog.parse ("""{"version": 1, "sources": [{"id": "g", "name": "G"}],
             "popular": ["g:a", "g:gone"],
@@ -113,9 +122,9 @@ private void test_catalog () {
     assert_true (Fetcher.matches (new Bytes ("hello\n".data), "git:ce013625030ba8dba906f756967f9e9ca394464a"));
 }
 
-private void test_unpack () {
+private void test_unpack (void* fixture) {
     try {
-        var root = temporary ();
+        var root = scratch;
         uint8[] font;
         FileUtils.get_data (sample_font (), out font);
         var zip = Path.build_filename (root, "font.zip");
@@ -146,7 +155,6 @@ private void test_unpack () {
         assert_cmpstr (download.fonts[0], CompareOperator.EQ, Path.build_filename (out_dir, "A.ttf"));
         assert_cmpint (download.licences.length, CompareOperator.EQ, 1);
         assert_false (FileUtils.test (Path.build_filename (root, "B.ttf"), FileTest.EXISTS));
-        delete_tree (File.new_for_path (root));
     } catch (Error e) {
         error ("%s", e.message);
     }
@@ -154,9 +162,11 @@ private void test_unpack () {
 
 public int main (string[] args) {
     Test.init (ref args);
-    Test.add_func ("/fonts/install-and-remove", test_install_and_remove);
-    Test.add_func ("/fonts/refusals", test_refusals);
-    Test.add_func ("/fonts/catalog", test_catalog);
-    Test.add_func ("/fonts/unpack", test_unpack);
+    var suite = new TestSuite ("fonts");
+    suite.add (new TestCase ("install-and-remove", set_up, test_install_and_remove, tear_down));
+    suite.add (new TestCase ("refusals", set_up, test_refusals, tear_down));
+    suite.add (new TestCase ("catalog", set_up, test_catalog, tear_down));
+    suite.add (new TestCase ("unpack", set_up, test_unpack, tear_down));
+    TestSuite.get_root ().add_suite ((owned) suite);
     return Test.run ();
 }
