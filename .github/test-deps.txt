@@ -1,0 +1,14 @@
+# The app's own dependencies: the only spec for this repo is the fonts service's
+pkgconfig(cairo)
+pkgconfig(fontconfig)
+pkgconfig(freetype2)
+pkgconfig(granite-9)
+pkgconfig(gtk4)
+pkgconfig(json-glib-1.0)
+pkgconfig(libarchive)
+pkgconfig(libsoup-3.0)
+pkgconfig(pangoft2)
+python3
+desktop-file-utils
+liberation-mono-fonts
+liberation-sans-fonts
