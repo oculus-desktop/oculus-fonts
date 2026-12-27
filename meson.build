@@ -65,6 +65,7 @@ if get_option('app')
             core_dep,
             dependency('gtk4', version: '>= 4.14'),
             dependency('granite-9'),
+            dependency('marble-9'),
             dependency('cairo'),
             valac.find_library('pangofc', dirs: meson.project_source_root() / 'vapi'),
             cc.find_library('pangoft2-1.0')

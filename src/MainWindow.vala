@@ -189,8 +189,9 @@ public class Fonts.MainWindow : Gtk.ApplicationWindow {
         content.add_css_class ("view");
         content.append (header);
         content.append (overlay);
-        // Stained Glass lets the window be see-through, so what is under the header bar is painted
-        add_css_class ("glass");
+        // A flat window, which Stained Glass turns to glass
+        Marble.Flat.sidebar (sidebar_box);
+        Marble.Flat.page (content);
         overlay.add_css_class (Granite.STYLE_CLASS_BACKGROUND);
 
         var paned = new Gtk.Paned (HORIZONTAL) {
