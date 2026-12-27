@@ -17,11 +17,11 @@ public class Fonts.Application : Gtk.Application {
         Granite.init ();
         // Granite before 9.0.0-oculus.2 draws a toast's button text in the button's own color: Undo must be readable
         var style = new Gtk.CssProvider ();
-        // Granite 9 marks the selected row only in a Gtk.StackSidebar, so this sidebar says which place it shows
+        // The whole selected row takes the accent color, so this sidebar says clearly which place it shows
         style.load_from_string ("""
             toast .osd button.text-button { color: var(--fg-color); }
             .sidebar .navigation-sidebar { margin: var(--button-spacing); }
-            .sidebar .navigation-sidebar > row:selected > box {
+            .sidebar .navigation-sidebar > row:selected {
                 background-color: var(--selected-bg-color);
                 color: var(--selected-fg-color);
             }
