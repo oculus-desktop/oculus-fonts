@@ -1,0 +1,26 @@
+* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+- Use Marble to split the window buttons between the two header bars
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-6
+- fix: highlight the chosen place once in the sidebar
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+- feat: blend flat pages into Stained Glass, with Marble
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+- feat: let the header and sidebar be see-through under Stained Glass
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- test: give cases their folders with GLib fixtures
+- test: drive the window, raising Vala line coverage from 25%% to 84%%
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- ci: release from a green main
+- ci: run meson test on pushes and pull requests
+- fix: window controls follow the Appearance setting
+- fix: add a bug tracker URL so Feedback lists the app
+- fix: show which place is selected in the sidebar
+
+* Mon Dec 21 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Install and uninstall fonts for everyone on the computer
+
